@@ -185,6 +185,14 @@
       font-weight: 800;
       flex-shrink: 0;
     }
+    .topic-nav a.prayer-link {
+      background: linear-gradient(135deg, #7a5c1a, #c9a84c);
+      border-color: var(--gold-light);
+    }
+    .topic-nav a.prayer-link:hover {
+      background: linear-gradient(135deg, #c9a84c, #f0d080);
+      color: var(--green-deep);
+    }
 
     /* ─── MAIN CONTENT ───────────────────────────────── */
     .main {
@@ -253,14 +261,12 @@
       margin: 0;
     }
 
-    /* Turkish side (left) */
     .side-tr {
       padding: 22px 28px;
       background: var(--tr-bg);
       direction: ltr;
       text-align: left;
     }
-    /* Arabic side (right) */
     .side-ar {
       padding: 22px 28px;
       background: var(--ar-bg);
@@ -301,9 +307,6 @@
       letter-spacing: 1px;
       color: var(--green-mid);
       margin-bottom: 5px;
-    }
-    .side-ar .question-label {
-      font-family: 'Noto Sans', sans-serif;
     }
     .question-text {
       font-size: 1rem;
@@ -397,6 +400,134 @@
     .col-label .flag { font-size: 1.1rem; }
     .col-label-div { background: var(--border); }
 
+    /* ─── PRAYER SECTION ─────────────────────────────── */
+    .prayer-header {
+      background: linear-gradient(135deg, #4a3200, #7a5c1a, #c9a84c);
+    }
+    .prayer-card {
+      border-bottom: 2px solid var(--border);
+    }
+    .prayer-card:last-child { border-bottom: none; }
+
+    .prayer-card-header {
+      background: linear-gradient(90deg, rgba(201,168,76,0.14), rgba(45,122,82,0.08));
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1.5px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .prayer-badge-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--green-deep), var(--gold));
+      color: #fff;
+      border-radius: 50%;
+      font-family: 'Scheherazade New', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .prayer-card-titles { direction: rtl; }
+    .prayer-card-title-ar {
+      font-family: 'Scheherazade New', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--green-deep);
+      display: block;
+    }
+    .prayer-card-title-tr {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      font-style: italic;
+      display: block;
+      margin-top: 2px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .prayer-okunush {
+      background: linear-gradient(135deg, #fdf8ec, #f0f7f3);
+      border-bottom: 1.5px solid var(--border);
+      padding: 24px 36px;
+      text-align: center;
+      direction: ltr;
+    }
+    .prayer-okunush-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .prayer-okunush-label::before,
+    .prayer-okunush-label::after {
+      content: '';
+      flex: 1;
+      max-width: 80px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+    .prayer-okunush-text {
+      font-size: 1.04rem;
+      line-height: 2.1;
+      color: var(--text-dark);
+      font-style: italic;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .prayer-meanings {
+      display: grid;
+      grid-template-columns: 1fr 4px 1fr;
+    }
+    .prayer-meaning-tr {
+      padding: 22px 30px;
+      background: var(--tr-bg);
+      direction: ltr;
+      text-align: left;
+    }
+    .prayer-meaning-ar {
+      padding: 22px 30px;
+      background: var(--ar-bg);
+      direction: rtl;
+      text-align: right;
+    }
+    .prayer-meaning-divider {
+      background: linear-gradient(180deg, var(--gold) 0%, var(--border) 50%, var(--gold) 100%);
+      opacity: 0.5;
+    }
+    .prayer-meaning-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--green-mid);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1.5px dashed rgba(45,122,82,0.3);
+    }
+    .prayer-meaning-text {
+      font-size: 0.97rem;
+      line-height: 1.85;
+      color: var(--text-mid);
+    }
+    .prayer-meaning-ar .prayer-meaning-text {
+      font-family: 'Scheherazade New', serif;
+      font-size: 1.1rem;
+      line-height: 2;
+    }
+
     /* ─── FOOTER ─────────────────────────────────────── */
     .footer {
       background: var(--green-deep);
@@ -436,12 +567,14 @@
       .col-label-div { height: 3px; width: 100%; }
       .topic-header { flex-direction: column; align-items: flex-start; }
       .score-float { left: 12px; bottom: 12px; }
+      .prayer-meanings { grid-template-columns: 1fr; }
+      .prayer-meaning-divider { height: 4px; width: 100%; }
+      .prayer-okunush { padding: 18px 16px; }
+      .prayer-card-header { padding: 14px 16px; }
     }
 
-    /* ─── SCROLL SMOOTH ──────────────────────────────── */
     html { scroll-behavior: smooth; }
 
-    /* ─── REVEAL ANIMATION ───────────────────────────── */
     @keyframes fadeInUp {
       from { opacity: 0; transform: translateY(24px); }
       to   { opacity: 1; transform: translateY(0); }
@@ -452,6 +585,7 @@
     .topic-section:nth-child(3) { animation-delay: 0.21s; }
     .topic-section:nth-child(4) { animation-delay: 0.29s; }
     .topic-section:nth-child(5) { animation-delay: 0.37s; }
+    .topic-section:nth-child(6) { animation-delay: 0.45s; }
   </style>
 </head>
 <body>
@@ -471,7 +605,7 @@
   <div class="progress-track">
     <div class="progress-fill" id="progressFill"></div>
   </div>
-  <span class="progress-count" id="progressCount">0 / 29</span>
+  <span class="progress-count" id="progressCount">0 / 28</span>
   <button class="btn-reveal-all" onclick="revealAll()">كشف الكل / Hepsini Aç</button>
 </div>
 
@@ -482,17 +616,18 @@
   <a href="#topic3"><span class="num">٣</span> الآداب / Adap & Nezaket</a>
   <a href="#topic4"><span class="num">٤</span> حب الوطن / Vatan Sevgisi</a>
   <a href="#topic5"><span class="num">٥</span> القنوت / Kunut Duaları</a>
+  <a href="#kunut-text" class="prayer-link"><span class="num">☆</span> نص الأدعية / Dua Metni</a>
 </nav>
 
 <!-- ════════════════ MAIN ════════════════ -->
 <main class="main">
 
-  <!-- ══════ TOPIC 1 ══════ -->
+  <!-- ══════ TOPIC 1: الصدق ══════ -->
   <section class="topic-section" id="topic1">
     <div class="topic-header">
       <div>
-        <div class="topic-header-ar">الموضوع الأول: الصدق</div>
-        <div class="topic-header-tr">Birinci Konu: Doğru Sözlü Olmak</div>
+        <div class="topic-header-ar">١. الصدق</div>
+        <div class="topic-header-tr">Doğru Sözlü Olmak</div>
       </div>
       <span class="topic-badge">٦ أسئلة / 6 Soru</span>
     </div>
@@ -509,14 +644,14 @@
           <div class="qa-num">1</div>
           <div class="question-block">
             <div class="question-label">Soru 1</div>
-            <div class="question-text">İslam'a göre "Doğruluk" ne demektir?</div>
+            <div class="question-text">Doğruluk ne demektir?</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">Doğruluk; sözümüzde, davranışımızda ve niyetimizde dürüst olmaktır.</p>
+              <p class="answer-text">Söz, davranış ve niyetimizde dürüst olmaktır.</p>
             </div>
           </div>
         </div>
@@ -525,14 +660,14 @@
           <div class="qa-num">١</div>
           <div class="question-block">
             <div class="question-label">السؤال ١</div>
-            <div class="question-text">ما هو "الصدق" في الإسلام؟</div>
+            <div class="question-text">ما هو الصدق؟</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">الصدق هو أن نكون صادقين (مستقيمين) في أقوالنا، وتصرفاتنا، ونياتنا.</p>
+              <p class="answer-text">الاستقامة في القول والفعل والنية.</p>
             </div>
           </div>
         </div>
@@ -544,14 +679,14 @@
           <div class="qa-num">2</div>
           <div class="question-block">
             <div class="question-label">Soru 2</div>
-            <div class="question-text">Doğru sözlü olmak insana ne kazandırır?</div>
+            <div class="question-text">Doğruluk bize ne kazandırır?</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">İnsanların bize güvenmesini sağlar ve toplumda saygı (değer) kazanırız.</p>
+              <p class="answer-text">Bize güven ve saygı kazandırır.</p>
             </div>
           </div>
         </div>
@@ -567,7 +702,7 @@
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">يجعل الناس يثقون بنا، ونكسب الاحترام (القيمة) في المجتمع.</p>
+              <p class="answer-text">يكسبنا الثقة والاحترام.</p>
             </div>
           </div>
         </div>
@@ -579,14 +714,14 @@
           <div class="qa-num">3</div>
           <div class="question-block">
             <div class="question-label">Soru 3</div>
-            <div class="question-text">Yalan söylemek topluma nasıl zarar verir?</div>
+            <div class="question-text">Yalan söylemek neye sebep olur?</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">İnsanlar arasında düşmanlık oluşturur ve güveni yok eder.</p>
+              <p class="answer-text">Güveni yok eder ve düşmanlık oluşturur.</p>
             </div>
           </div>
         </div>
@@ -595,14 +730,14 @@
           <div class="qa-num">٣</div>
           <div class="question-block">
             <div class="question-label">السؤال ٣</div>
-            <div class="question-text">كيف يضر الكذب بالمجتمع؟</div>
+            <div class="question-text">ماذا يسبب الكذب؟</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">يخلق العداوة بين الناس ويدمر الثقة.</p>
+              <p class="answer-text">يدمر الثقة ويخلق العداوة.</p>
             </div>
           </div>
         </div>
@@ -614,14 +749,14 @@
           <div class="qa-num">4</div>
           <div class="question-block">
             <div class="question-label">Soru 4</div>
-            <div class="question-text">Hz. Muhammed (s.a.v.), çocuğunu "kuru hurma" vermek için çağıran anneye ne demiştir?</div>
+            <div class="question-text">Hz. Muhammed (s.a.v.), çocuğuna "kuru hurma" verecek anneye ne demiştir?</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">"Eğer ona bir şey vermeseydin, bu sana bir yalan olarak yazılacaktı" demiştir.</p>
+              <p class="answer-text">"Vermeseydin, sana yalan yazılacaktı" demiştir.</p>
             </div>
           </div>
         </div>
@@ -630,14 +765,14 @@
           <div class="qa-num">٤</div>
           <div class="question-block">
             <div class="question-label">السؤال ٤</div>
-            <div class="question-text">ماذا قال النبي محمد (ﷺ) للأم التي نادت طفلها لتعطيه "تمرة جافة"؟</div>
+            <div class="question-text">ماذا قال النبي (ﷺ) للأم التي أرادت إعطاء طفلها "تمرة جافة"؟</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">قال لها: "لو لم تعطيه شيئاً، لكُتبت عليك كذبة".</p>
+              <p class="answer-text">"لو لم تعطيه، لكُتبت عليك كذبة".</p>
             </div>
           </div>
         </div>
@@ -649,14 +784,14 @@
           <div class="qa-num">5</div>
           <div class="question-block">
             <div class="question-label">Soru 5</div>
-            <div class="question-text">Peygamberimize göre doğruluk ve yalan insanı nereye götürür?</div>
+            <div class="question-text">Doğruluk ve yalan insanı nereye götürür?</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">Doğruluk iyiliğe ve cennete götürür; yalan ise kötülüğe ve cehenneme götürür.</p>
+              <p class="answer-text">Doğruluk cennete, yalan cehenneme götürür.</p>
             </div>
           </div>
         </div>
@@ -665,14 +800,14 @@
           <div class="qa-num">٥</div>
           <div class="question-block">
             <div class="question-label">السؤال ٥</div>
-            <div class="question-text">إلى أين يأخذنا الصدق والكذب بحسب نبينا؟</div>
+            <div class="question-text">إلى أين يأخذنا الصدق والكذب؟</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">الصدق يأخذنا إلى الخير والجنة، والكذب يأخذنا إلى الشر والنار.</p>
+              <p class="answer-text">الصدق يأخذ للجنة، والكذب للنار.</p>
             </div>
           </div>
         </div>
@@ -684,14 +819,14 @@
           <div class="qa-num">6</div>
           <div class="question-block">
             <div class="question-label">Soru 6</div>
-            <div class="question-text">Hz. Şuayb peygamber, Medyen halkını hangi hataları için uyarmıştır?</div>
+            <div class="question-text">Hz. Şuayb, halkını neden uyarmıştır?</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">Ölçüde ve tartıda hile yaptıkları (insanların hakkını yedikleri) için uyarmıştır.</p>
+              <p class="answer-text">Ölçü ve tartıda hile yaptıkları için.</p>
             </div>
           </div>
         </div>
@@ -700,14 +835,14 @@
           <div class="qa-num">٦</div>
           <div class="question-block">
             <div class="question-label">السؤال ٦</div>
-            <div class="question-text">على أي أخطاء حذر النبي شعيب عليه السلام قوم مدين؟</div>
+            <div class="question-text">لماذا حذر النبي شعيب قومه؟</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">حذرهم لأنهم كانوا يغشون في الميزان (ويأكلون حقوق الناس).</p>
+              <p class="answer-text">لأنهم غشوا في الميزان.</p>
             </div>
           </div>
         </div>
@@ -716,12 +851,12 @@
     </div>
   </section>
 
-  <!-- ══════ TOPIC 2 ══════ -->
+  <!-- ══════ TOPIC 2: الرحمة ══════ -->
   <section class="topic-section" id="topic2">
     <div class="topic-header">
       <div>
-        <div class="topic-header-ar">الموضوع الثاني: الرحمة</div>
-        <div class="topic-header-tr">İkinci Konu: Merhametli Olmak</div>
+        <div class="topic-header-ar">٢. الرحمة</div>
+        <div class="topic-header-tr">Merhametli Olmak</div>
       </div>
       <span class="topic-badge">٧ أسئلة / 7 Soru</span>
     </div>
@@ -738,14 +873,14 @@
           <div class="qa-num">1</div>
           <div class="question-block">
             <div class="question-label">Soru 1</div>
-            <div class="question-text">İslam'a göre merhamet nedir?</div>
+            <div class="question-text">Merhamet nedir?</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">Merhamet; şefkatli, yumuşak huylu ve affedici olmaktır.</p>
+              <p class="answer-text">Şefkatli ve affedici olmaktır.</p>
             </div>
           </div>
         </div>
@@ -754,14 +889,14 @@
           <div class="qa-num">١</div>
           <div class="question-block">
             <div class="question-label">السؤال ١</div>
-            <div class="question-text">ما هي الرحمة في الإسلام؟</div>
+            <div class="question-text">ما هي الرحمة؟</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">الرحمة هي أن تكون عطوفاً، ليناً، ومسامحاً.</p>
+              <p class="answer-text">أن تكون عطوفاً ومسامحاً.</p>
             </div>
           </div>
         </div>
@@ -773,14 +908,14 @@
           <div class="qa-num">2</div>
           <div class="question-block">
             <div class="question-label">Soru 2</div>
-            <div class="question-text">Merhamet kelimesi ile ilişkili olan kavramlar (kelimeler) nelerdir?</div>
+            <div class="question-text">Merhamet hangi kelimelerle ilgilidir?</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">Merhamet; sevgi, şefkat ve vicdan ile ilgilidir.</p>
+              <p class="answer-text">Sevgi, şefkat ve vicdan.</p>
             </div>
           </div>
         </div>
@@ -796,7 +931,7 @@
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">الرحمة مرتبطة بالحب، والعطف، والضمير.</p>
+              <p class="answer-text">الحب، العطف، والضمير.</p>
             </div>
           </div>
         </div>
@@ -808,14 +943,14 @@
           <div class="qa-num">3</div>
           <div class="question-block">
             <div class="question-label">Soru 3</div>
-            <div class="question-text">Allah'ın "Rahman" ve "Rahîm" isimlerinin anlamları nelerdir?</div>
+            <div class="question-text">"Rahman" ve "Rahîm" ne demektir?</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text"><strong>Rahman:</strong> Allah'ın dünyadaki tüm canlılara merhamet etmesidir.<br><strong>Rahîm:</strong> Allah'ın ahirette sadece müminlere merhamet etmesidir.</p>
+              <p class="answer-text">Rahman dünyada herkese merhamet, Rahîm ahirette müminlere merhamet.</p>
             </div>
           </div>
         </div>
@@ -824,14 +959,14 @@
           <div class="qa-num">٣</div>
           <div class="question-block">
             <div class="question-label">السؤال ٣</div>
-            <div class="question-text">ما هو معنى اسمي الله "الرحمن" و "الرحيم"؟</div>
+            <div class="question-text">ما معنى "الرحمن" و"الرحيم"؟</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text"><strong>الرحمن:</strong> رحمة الله لجميع الكائنات في الدنيا.<br><strong>الرحيم:</strong> رحمة الله للمؤمنين فقط في الآخرة.</p>
+              <p class="answer-text">الرحمن: رحمة للجميع بالدنيا، الرحيم: رحمة للمؤمنين بالآخرة.</p>
             </div>
           </div>
         </div>
@@ -843,14 +978,14 @@
           <div class="qa-num">4</div>
           <div class="question-block">
             <div class="question-label">Soru 4</div>
-            <div class="question-text">Kur'an-ı Kerim'de Hz. Muhammed'in (s.a.v.) merhameti nasıl anlatılmıştır?</div>
+            <div class="question-text">Kur'an'da Peygamberimizin merhameti nasıl geçer?</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">Kur'an'da Peygamberimiz için "Seni ancak âlemlere rahmet olarak gönderdik" denilmiştir.</p>
+              <p class="answer-text">"Âlemlere rahmet olarak gönderdik" denilmiştir.</p>
             </div>
           </div>
         </div>
@@ -859,14 +994,14 @@
           <div class="qa-num">٤</div>
           <div class="question-block">
             <div class="question-label">السؤال ٤</div>
-            <div class="question-text">كيف وُصفت رحمة النبي محمد (ﷺ) في القرآن الكريم؟</div>
+            <div class="question-text">كيف ذُكرت رحمة النبي في القرآن؟</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">ذُكر في القرآن الكريم أن نبينا أُرسل "رحمة للعالمين".</p>
+              <p class="answer-text">قيل "أرسلناك رحمة للعالمين".</p>
             </div>
           </div>
         </div>
@@ -878,14 +1013,14 @@
           <div class="qa-num">5</div>
           <div class="question-block">
             <div class="question-label">Soru 5</div>
-            <div class="question-text">Merhametli olmanın insana (bireye) faydaları nelerdir?</div>
+            <div class="question-text">Merhametin insana faydası nedir?</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">Merhametli insan başkalarını anlar, empati kurar ve kimseye kaba davranmaz (incitmez).</p>
+              <p class="answer-text">Başkalarını anlamak ve kimseyi incitmemek.</p>
             </div>
           </div>
         </div>
@@ -894,14 +1029,14 @@
           <div class="qa-num">٥</div>
           <div class="question-block">
             <div class="question-label">السؤال ٥</div>
-            <div class="question-text">ما هي فوائد الرحمة للإنسان نفسه؟</div>
+            <div class="question-text">ما فائدة الرحمة للإنسان؟</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">الإنسان الرحيم يفهم الآخرين ولا يؤذي أحداً أبداً.</p>
+              <p class="answer-text">فهم الآخرين وعدم إيذاء أحد.</p>
             </div>
           </div>
         </div>
@@ -913,14 +1048,14 @@
           <div class="qa-num">6</div>
           <div class="question-block">
             <div class="question-label">Soru 6</div>
-            <div class="question-text">Merhametli olmanın topluma faydaları nelerdir?</div>
+            <div class="question-text">Merhametin topluma faydası nedir?</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">Toplumda nefreti ve kıskançlığı engeller; huzuru, güveni ve yardımlaşmayı artırır.</p>
+              <p class="answer-text">Nefreti engeller, huzuru artırır.</p>
             </div>
           </div>
         </div>
@@ -929,14 +1064,14 @@
           <div class="qa-num">٦</div>
           <div class="question-block">
             <div class="question-label">السؤال ٦</div>
-            <div class="question-text">ما هي فوائد الرحمة للمجتمع؟</div>
+            <div class="question-text">ما فائدة الرحمة للمجتمع؟</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">تمنع الكراهية في المجتمع، وتزيد من السلام والثقة والمساعدة بين الناس.</p>
+              <p class="answer-text">تمنع الكراهية وتزيد السلام.</p>
             </div>
           </div>
         </div>
@@ -948,14 +1083,14 @@
           <div class="qa-num">7</div>
           <div class="question-block">
             <div class="question-label">Soru 7</div>
-            <div class="question-text">Osmanlı zamanında yapılan "Kuş Evleri" neyin göstergesidir?</div>
+            <div class="question-text">"Kuş Evleri" neyin kanıtıdır?</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">İslam'da merhametin sadece insanlara değil, hayvanlara da gösterildiğinin kanıtıdır.</p>
+              <p class="answer-text">İslam'da hayvanlara da merhamet edildiğinin.</p>
             </div>
           </div>
         </div>
@@ -964,14 +1099,14 @@
           <div class="qa-num">٧</div>
           <div class="question-block">
             <div class="question-label">السؤال ٧</div>
-            <div class="question-text">على ماذا تدل "بيوت الطيور" في العهد العثماني؟</div>
+            <div class="question-text">على ماذا تدل "بيوت الطيور"؟</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">تدل على أن الرحمة في الإسلام تشمل الحيوانات أيضاً وليس فقط البشر.</p>
+              <p class="answer-text">دليل أن الإسلام يرحم الحيوانات أيضاً.</p>
             </div>
           </div>
         </div>
@@ -980,12 +1115,12 @@
     </div>
   </section>
 
-  <!-- ══════ TOPIC 3 ══════ -->
+  <!-- ══════ TOPIC 3: الآداب ══════ -->
   <section class="topic-section" id="topic3">
     <div class="topic-header">
       <div>
-        <div class="topic-header-ar">الموضوع الثالث: آداب السلوك واللباقة</div>
-        <div class="topic-header-tr">Üçüncü Konu: Adap ve Nezaket Kurallarına Uymak</div>
+        <div class="topic-header-ar">٣. آداب السلوك واللباقة</div>
+        <div class="topic-header-tr">Adap ve Nezaket Kurallarına Uymak</div>
       </div>
       <span class="topic-badge">٦ أسئلة / 6 Soru</span>
     </div>
@@ -1002,14 +1137,14 @@
           <div class="qa-num">1</div>
           <div class="question-block">
             <div class="question-label">Soru 1</div>
-            <div class="question-text">Adap ve nezaket ne demektir?</div>
+            <div class="question-text">Adap ve nezaket nedir?</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">Adap, toplumdaki iyi ve güzel davranışlardır. Nezaket ise insanlara kibar ve saygılı davranmaktır.</p>
+              <p class="answer-text">Adap iyi davranışlar, nezaket kibar olmaktır.</p>
             </div>
           </div>
         </div>
@@ -1018,14 +1153,14 @@
           <div class="qa-num">١</div>
           <div class="question-block">
             <div class="question-label">السؤال ١</div>
-            <div class="question-text">ما هي آداب السلوك واللباقة (Adap ve nezaket)؟</div>
+            <div class="question-text">ما هي الآداب واللباقة؟</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">الآداب هي السلوكيات الجيدة والجميلة في المجتمع. واللباقة هي التعامل مع الناس بلطف واحترام.</p>
+              <p class="answer-text">الآداب سلوك جيد، واللباقة هي اللطف.</p>
             </div>
           </div>
         </div>
@@ -1037,14 +1172,14 @@
           <div class="qa-num">2</div>
           <div class="question-block">
             <div class="question-label">Soru 2</div>
-            <div class="question-text">Adap ve nezaket kurallarına uymak topluma ne kazandırır?</div>
+            <div class="question-text">Adap kuralları ne kazandırır?</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">İnsanlar arasındaki sevgi, saygı, birlik ve huzuru artırır.</p>
+              <p class="answer-text">Sevgi ve huzuru artırır.</p>
             </div>
           </div>
         </div>
@@ -1053,14 +1188,14 @@
           <div class="qa-num">٢</div>
           <div class="question-block">
             <div class="question-label">السؤال ٢</div>
-            <div class="question-text">ماذا يفيد الالتزام بآداب السلوك واللباقة للمجتمع؟</div>
+            <div class="question-text">ماذا تفيد قواعد الآداب؟</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">يزيد من الحب، والاحترام، والوحدة، والسلام بين الناس.</p>
+              <p class="answer-text">تزيد الحب والسلام.</p>
             </div>
           </div>
         </div>
@@ -1072,14 +1207,14 @@
           <div class="qa-num">3</div>
           <div class="question-block">
             <div class="question-label">Soru 3</div>
-            <div class="question-text">İslam'a göre selamlaşma kuralları (kim kime selam verir) nelerdir?</div>
+            <div class="question-text">Selamlaşma kuralları nelerdir?</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">Küçük büyüğe, araçta olan yürüyene, yürüyen oturana ve az kişi olanlar çok kişiye selam verir.</p>
+              <p class="answer-text">Küçük büyüğe, yürüyen oturana selam verir.</p>
             </div>
           </div>
         </div>
@@ -1088,14 +1223,14 @@
           <div class="qa-num">٣</div>
           <div class="question-block">
             <div class="question-label">السؤال ٣</div>
-            <div class="question-text">ما هي قواعد إلقاء السلام في الإسلام (من يُسلم على من)؟</div>
+            <div class="question-text">ما هي قواعد إلقاء السلام؟</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">الصغير يُسلم على الكبير، والراكب على الماشي، والماشي على الجالس، والقليل على الكثير.</p>
+              <p class="answer-text">الصغير يُسلم على الكبير، والماشي على الجالس.</p>
             </div>
           </div>
         </div>
@@ -1107,14 +1242,14 @@
           <div class="qa-num">4</div>
           <div class="question-block">
             <div class="question-label">Soru 4</div>
-            <div class="question-text">İletişim ve konuşma adabının kuralları nelerdir?</div>
+            <div class="question-text">Konuşma adabı nedir?</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">Doğru sözlü olmak, açık konuşmak, bağırmamak ve kırıcı kelimeler kullanmamaktır.</p>
+              <p class="answer-text">Doğru konuşmak ve bağırmamaktır.</p>
             </div>
           </div>
         </div>
@@ -1123,14 +1258,14 @@
           <div class="qa-num">٤</div>
           <div class="question-block">
             <div class="question-label">السؤال ٤</div>
-            <div class="question-text">ما هي قواعد آداب التواصل والتحدث؟</div>
+            <div class="question-text">ما هي آداب التحدث؟</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">قول الصدق، والتحدث بوضوح، وعدم الصراخ، وعدم استخدام كلمات جارحة.</p>
+              <p class="answer-text">التحدث بصدق وعدم الصراخ.</p>
             </div>
           </div>
         </div>
@@ -1142,14 +1277,14 @@
           <div class="qa-num">5</div>
           <div class="question-block">
             <div class="question-label">Soru 5</div>
-            <div class="question-text">Sosyal medyayı (interneti) kullanırken nelere dikkat etmeliyiz?</div>
+            <div class="question-text">İnternet adabı nedir?</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">Özel bilgilerimizi paylaşmamalıyız, bilgilerin doğruluğunu kontrol etmeliyiz ve kaba sözler kullanmamalıyız.</p>
+              <p class="answer-text">Özel bilgileri paylaşmamak ve kaba olmamak.</p>
             </div>
           </div>
         </div>
@@ -1158,14 +1293,14 @@
           <div class="qa-num">٥</div>
           <div class="question-block">
             <div class="question-label">السؤال ٥</div>
-            <div class="question-text">ما الذي يجب الانتباه إليه عند استخدام وسائل التواصل الاجتماعي (الإنترنت)؟</div>
+            <div class="question-text">ما هي آداب الإنترنت؟</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">عدم نشر معلوماتنا الخاصة، والتأكد من صحة المعلومات، وعدم استخدام كلام سيء.</p>
+              <p class="answer-text">عدم نشر معلومات خاصة وعدم الوقاحة.</p>
             </div>
           </div>
         </div>
@@ -1177,14 +1312,14 @@
           <div class="qa-num">6</div>
           <div class="question-block">
             <div class="question-label">Soru 6</div>
-            <div class="question-text">Sofra (yemek) adabına üç örnek veriniz.</div>
+            <div class="question-text">Sofra adabına iki örnek veriniz.</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">Yemeğe "Bismillah" diyerek başlamak, sağ elle yemek ve yemekten önce ve sonra elleri yıkamak.</p>
+              <p class="answer-text">"Bismillah" demek ve sağ elle yemek.</p>
             </div>
           </div>
         </div>
@@ -1193,14 +1328,14 @@
           <div class="qa-num">٦</div>
           <div class="question-block">
             <div class="question-label">السؤال ٦</div>
-            <div class="question-text">أعط ثلاثة أمثلة على آداب المائدة (الطعام).</div>
+            <div class="question-text">أعط مثالين على آداب المائدة.</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">البدء بقول "بسم الله"، والأكل باليد اليمنى، وغسل اليدين قبل وبعد الطعام.</p>
+              <p class="answer-text">قول "بسم الله" والأكل باليد اليمنى.</p>
             </div>
           </div>
         </div>
@@ -1209,12 +1344,12 @@
     </div>
   </section>
 
-  <!-- ══════ TOPIC 4 ══════ -->
+  <!-- ══════ TOPIC 4: حب الوطن ══════ -->
   <section class="topic-section" id="topic4">
     <div class="topic-header">
       <div>
-        <div class="topic-header-ar">الموضوع الرابع: حب الوطن</div>
-        <div class="topic-header-tr">Dördüncü Konu: Vatanımızı Sevmek</div>
+        <div class="topic-header-ar">٤. حب الوطن</div>
+        <div class="topic-header-tr">Vatanımızı Sevmek</div>
       </div>
       <span class="topic-badge">٥ أسئلة / 5 Soru</span>
     </div>
@@ -1231,14 +1366,14 @@
           <div class="qa-num">1</div>
           <div class="question-block">
             <div class="question-label">Soru 1</div>
-            <div class="question-text">Vatan ve millet ne demektir?</div>
+            <div class="question-text">Vatan ve millet nedir?</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">Vatan, üzerinde yaşadığımız topraktır. Millet, bu toprakta yaşayan insanlardır.</p>
+              <p class="answer-text">Vatan yaşadığımız toprak, millet o topraktaki insanlardır.</p>
             </div>
           </div>
         </div>
@@ -1247,14 +1382,14 @@
           <div class="qa-num">١</div>
           <div class="question-block">
             <div class="question-label">السؤال ١</div>
-            <div class="question-text">ما معنى الوطن والأمة؟</div>
+            <div class="question-text">ما هو الوطن والأمة؟</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">الوطن هو الأرض التي نعيش عليها. والأمة هم الناس الذين يعيشون على هذه الأرض.</p>
+              <p class="answer-text">الوطن هو أرضنا، والأمة هم الناس عليها.</p>
             </div>
           </div>
         </div>
@@ -1266,14 +1401,14 @@
           <div class="qa-num">2</div>
           <div class="question-block">
             <div class="question-label">Soru 2</div>
-            <div class="question-text">İslam'a göre kime "şehit" denir?</div>
+            <div class="question-text">Kime şehit denir?</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">Vatanını ve dinini korumak için savaşırken ölenlere şehit denir.</p>
+              <p class="answer-text">Vatanı için savaşırken ölenlere.</p>
             </div>
           </div>
         </div>
@@ -1282,14 +1417,14 @@
           <div class="qa-num">٢</div>
           <div class="question-block">
             <div class="question-label">السؤال ٢</div>
-            <div class="question-text">من هو "الشهيد" في الإسلام؟</div>
+            <div class="question-text">من هو الشهيد؟</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">هو من يموت وهو يقاتل لحماية وطنه ودينه.</p>
+              <p class="answer-text">من يموت دفاعاً عن وطنه.</p>
             </div>
           </div>
         </div>
@@ -1301,14 +1436,14 @@
           <div class="qa-num">3</div>
           <div class="question-block">
             <div class="question-label">Soru 3</div>
-            <div class="question-text">Kime "gazi" denir?</div>
+            <div class="question-text">Kime gazi denir?</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">Vatan için savaşa katılıp sağ dönen (hayatta kalan) kişiye gazi denir.</p>
+              <p class="answer-text">Savaşa katılıp sağ dönenlere.</p>
             </div>
           </div>
         </div>
@@ -1317,14 +1452,14 @@
           <div class="qa-num">٣</div>
           <div class="question-block">
             <div class="question-label">السؤال ٣</div>
-            <div class="question-text">من هو "الغازي"؟</div>
+            <div class="question-text">من هو الغازي؟</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">هو الشخص الذي يشارك في الحرب من أجل الوطن ويعود حياً.</p>
+              <p class="answer-text">من يشارك بالحرب ويعود حياً.</p>
             </div>
           </div>
         </div>
@@ -1336,14 +1471,14 @@
           <div class="qa-num">4</div>
           <div class="question-block">
             <div class="question-label">Soru 4</div>
-            <div class="question-text">Vatanımıza karşı sorumluluklarımız nelerdir?</div>
+            <div class="question-text">Vatanımıza karşı görevlerimiz nelerdir?</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">Vatanımızı korumak ve ülkemiz için çok çalışmaktır.</p>
+              <p class="answer-text">Vatanı korumak ve çok çalışmaktır.</p>
             </div>
           </div>
         </div>
@@ -1352,14 +1487,14 @@
           <div class="qa-num">٤</div>
           <div class="question-block">
             <div class="question-label">السؤال ٤</div>
-            <div class="question-text">ما هي مسؤولياتنا تجاه وطننا؟</div>
+            <div class="question-text">ما هي واجباتنا تجاه وطننا؟</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">حماية وطننا، والعمل بجد من أجل بلدنا.</p>
+              <p class="answer-text">حماية الوطن والعمل بجد.</p>
             </div>
           </div>
         </div>
@@ -1371,14 +1506,14 @@
           <div class="qa-num">5</div>
           <div class="question-block">
             <div class="question-label">Soru 5</div>
-            <div class="question-text">Tarihimizdeki vatan savunmasına iki örnek veriniz.</div>
+            <div class="question-text">Vatan savunmasına iki örnek veriniz.</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">Çanakkale Savaşı ve 15 Temmuz mücadelesi.</p>
+              <p class="answer-text">Çanakkale Savaşı ve 15 Temmuz.</p>
             </div>
           </div>
         </div>
@@ -1387,14 +1522,14 @@
           <div class="qa-num">٥</div>
           <div class="question-block">
             <div class="question-label">السؤال ٥</div>
-            <div class="question-text">أعط مثالين على الدفاع عن الوطن في تاريخنا.</div>
+            <div class="question-text">أعط مثالين على الدفاع عن الوطن.</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">معركة جناق قلعة، ومقاومة 15 تموز.</p>
+              <p class="answer-text">معركة جناق قلعة و15 تموز.</p>
             </div>
           </div>
         </div>
@@ -1403,14 +1538,14 @@
     </div>
   </section>
 
-  <!-- ══════ TOPIC 5 ══════ -->
+  <!-- ══════ TOPIC 5: القنوت ══════ -->
   <section class="topic-section" id="topic5">
     <div class="topic-header">
       <div>
-        <div class="topic-header-ar">الموضوع الخامس: أدعية القنوت</div>
-        <div class="topic-header-tr">Beşinci Konu: Kunut Duaları</div>
+        <div class="topic-header-ar">٥. أدعية القنوت</div>
+        <div class="topic-header-tr">Kunut Duaları</div>
       </div>
-      <span class="topic-badge">٥ أسئلة / 5 Soru</span>
+      <span class="topic-badge">٤ أسئلة / 4 Soru</span>
     </div>
     <div class="topic-body">
       <div class="col-labels">
@@ -1432,7 +1567,7 @@
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">Kunut, namazda Allah'a sığınmak ve dua etmek demektir.</p>
+              <p class="answer-text">Namazda dua etmek demektir.</p>
             </div>
           </div>
         </div>
@@ -1448,7 +1583,7 @@
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">القنوت يعني اللجوء إلى الله والدعاء في الصلاة.</p>
+              <p class="answer-text">الدعاء في الصلاة.</p>
             </div>
           </div>
         </div>
@@ -1460,14 +1595,14 @@
           <div class="qa-num">2</div>
           <div class="question-block">
             <div class="question-label">Soru 2</div>
-            <div class="question-text">Kunut duaları hangi namazda okunur?</div>
+            <div class="question-text">Kunut duaları ne zaman okunur?</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">Vitir namazının son rekâtında okunur.</p>
+              <p class="answer-text">Vitir namazının son rekâtında.</p>
             </div>
           </div>
         </div>
@@ -1476,14 +1611,14 @@
           <div class="qa-num">٢</div>
           <div class="question-block">
             <div class="question-label">السؤال ٢</div>
-            <div class="question-text">في أي صلاة تُقرأ أدعية القنوت؟</div>
+            <div class="question-text">متى تُقرأ أدعية القنوت؟</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">تُقرأ في الركعة الأخيرة من صلاة الوتر.</p>
+              <p class="answer-text">في الركعة الأخيرة من صلاة الوتر.</p>
             </div>
           </div>
         </div>
@@ -1495,14 +1630,14 @@
           <div class="qa-num">3</div>
           <div class="question-block">
             <div class="question-label">Soru 3</div>
-            <div class="question-text">Başka hangi zamanlarda Kunut duası okunur?</div>
+            <div class="question-text">Başka ne zaman okunur?</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">Zor durumlarda, salgın hastalıklarda ve doğal afetlerde okunur.</p>
+              <p class="answer-text">Zor durumlarda ve afetlerde.</p>
             </div>
           </div>
         </div>
@@ -1511,14 +1646,14 @@
           <div class="qa-num">٣</div>
           <div class="question-block">
             <div class="question-label">السؤال ٣</div>
-            <div class="question-text">في أي أوقات أخرى يُقرأ دعاء القنوت؟</div>
+            <div class="question-text">متى تُقرأ أيضاً؟</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">يُقرأ في الأوقات الصعبة، والأمراض الوبائية، والكوارث الطبيعية.</p>
+              <p class="answer-text">في الأوقات الصعبة والكوارث.</p>
             </div>
           </div>
         </div>
@@ -1537,7 +1672,7 @@
               <span>Cevabı Göster</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">Yalnızca Allah'tan yardım ve bağışlanma (af) istenir.</p>
+              <p class="answer-text">Sadece Allah'tan.</p>
             </div>
           </div>
         </div>
@@ -1546,50 +1681,103 @@
           <div class="qa-num">٤</div>
           <div class="question-block">
             <div class="question-label">السؤال ٤</div>
-            <div class="question-text">ممن نطلب العون في أدعية القنوت؟</div>
+            <div class="question-text">ممن نطلب العون في القنوت؟</div>
           </div>
           <div class="answer-block">
             <button class="answer-toggle" onclick="toggleAnswer(this)">
               <span>إظهار الجواب</span><span class="arrow">▼</span>
             </button>
             <div class="answer-content">
-              <p class="answer-text">نطلب العون والمغفرة (العفو) من الله وحده.</p>
+              <p class="answer-text">من الله فقط.</p>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Q5 -->
-      <div class="qa-pair">
-        <div class="side-tr">
-          <div class="qa-num">5</div>
-          <div class="question-block">
-            <div class="question-label">Soru 5</div>
-            <div class="question-text">Kunut dualarının anlamından bir örnek veriniz.</div>
-          </div>
-          <div class="answer-block">
-            <button class="answer-toggle" onclick="toggleAnswer(this)">
-              <span>Cevabı Göster</span><span class="arrow">▼</span>
-            </button>
-            <div class="answer-content">
-              <p class="answer-text">"Allah'ım! Biz yalnız sana kulluk ederiz ve yalnız senden yardım isteriz".</p>
-            </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════ -->
+  <!-- ══════ KUNUT PRAYER TEXTS (NEW SECTION)   ══════ -->
+  <!-- ══════════════════════════════════════════════════ -->
+  <section class="topic-section" id="kunut-text">
+    <div class="topic-header prayer-header">
+      <div>
+        <div class="topic-header-ar">نصوص أدعية القنوت</div>
+        <div class="topic-header-tr">Kunut Duaları Metni</div>
+      </div>
+      <span class="topic-badge">دعاءان / 2 Dua</span>
+    </div>
+    <div class="topic-body">
+
+      <!-- ── PRAYER 1 ── -->
+      <div class="prayer-card">
+        <div class="prayer-card-header">
+          <div class="prayer-badge-num">١</div>
+          <div class="prayer-card-titles">
+            <span class="prayer-card-title-ar">دعاء القنوت الأول</span>
+            <span class="prayer-card-title-tr">1. Kunut Duası</span>
           </div>
         </div>
-        <div class="qa-divider"></div>
-        <div class="side-ar">
-          <div class="qa-num">٥</div>
-          <div class="question-block">
-            <div class="question-label">السؤال ٥</div>
-            <div class="question-text">أعط مثالاً من معاني أدعية القنوت.</div>
+
+        <!-- Okunuş -->
+        <div class="prayer-okunush">
+          <div class="prayer-okunush-label">Okunuşu &nbsp;|&nbsp; طريقة القراءة بالتركية</div>
+          <p class="prayer-okunush-text">
+            Allâhümme innâ nesteînüke ve nestağfiruke ve nestehdîk. Ve nü'minü bike ve netûbü ileyk. Ve netevekkelü aleyk. Ve nüsnî aleykel-hayra küllehû neşküruke ve lâ nekfüruk. Ve nahleu ve netrukü men yefcüruk.
+          </p>
+        </div>
+
+        <!-- Meanings: TR left | AR right -->
+        <div class="prayer-meanings">
+          <div class="prayer-meaning-tr">
+            <div class="prayer-meaning-label">🇹🇷 Türkçe Anlamı — المعنى بالتركية</div>
+            <p class="prayer-meaning-text">
+              Allah'ım! Biz senden yardım isteriz, günahlarımızı bağışlamanı isteriz, razı olduğun şeylere hidayet etmeni isteriz. Sana inanırız, sana tövbe ederiz. Sana güveniriz. Bize verdiğin bütün nimetleri bilerek seni hayır ile överiz. Sana şükrederiz. Hiçbir nimetini inkar etmez ve onları başkasından bilmeyiz. Nimetlerini inkar eden ve sana karşı geleni bırakır, terk ederiz.
+            </p>
           </div>
-          <div class="answer-block">
-            <button class="answer-toggle" onclick="toggleAnswer(this)">
-              <span>إظهار الجواب</span><span class="arrow">▼</span>
-            </button>
-            <div class="answer-content">
-              <p class="answer-text">"اللهم! نحن نعبدك وحدك ونطلب العون منك وحدك".</p>
-            </div>
+          <div class="prayer-meaning-divider"></div>
+          <div class="prayer-meaning-ar">
+            <div class="prayer-meaning-label">🇸🇦 Arapça Anlamı — المعنى بالعربية</div>
+            <p class="prayer-meaning-text">
+              اللهم إنا نستعينك ونستغفرك ونستهديك، ونؤمن بك ونتوب إليك، ونتوكل عليك، ونثني عليك الخير كله، نشكرك ولا نكفرك، ونخلع ونترك من يفجرك (من يعصيك).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PRAYER 2 ── -->
+      <div class="prayer-card">
+        <div class="prayer-card-header">
+          <div class="prayer-badge-num">٢</div>
+          <div class="prayer-card-titles">
+            <span class="prayer-card-title-ar">دعاء القنوت الثاني</span>
+            <span class="prayer-card-title-tr">2. Kunut Duası</span>
+          </div>
+        </div>
+
+        <!-- Okunuş -->
+        <div class="prayer-okunush">
+          <div class="prayer-okunush-label">Okunuşu &nbsp;|&nbsp; طريقة القراءة بالتركية</div>
+          <p class="prayer-okunush-text">
+            Allâhümme iyyâke na'büdü ve leke nüsallî ve nescüd. Ve ileyke nes'â ve nahfid. Nercû rahmeteke ve nahşâ azâbek. İnne azâbeke bilküffâri mülhık.
+          </p>
+        </div>
+
+        <!-- Meanings: TR left | AR right -->
+        <div class="prayer-meanings">
+          <div class="prayer-meaning-tr">
+            <div class="prayer-meaning-label">🇹🇷 Türkçe Anlamı — المعنى بالتركية</div>
+            <p class="prayer-meaning-text">
+              Allah'ım! Biz yalnız sana kulluk ederiz. Namazı yalnız senin için kılarız, ancak sana secde ederiz. Yalnız sana koşar ve sana yaklaştıracak şeyleri kazanmaya çalışırız. İbadetlerini sevinçle yaparız. Rahmetinin devamını ve çoğalmasını dileriz. Azabından korkarız, şüphesiz senin azabın kâfirlere ve inançsızlara ulaşır.
+            </p>
+          </div>
+          <div class="prayer-meaning-divider"></div>
+          <div class="prayer-meaning-ar">
+            <div class="prayer-meaning-label">🇸🇦 Arapça Anlamı — المعنى بالعربية</div>
+            <p class="prayer-meaning-text">
+              اللهم إياك نعبد، ولك نصلي ونسجد، وإليك نسعى ونحفِد (نسارع في طاعتك)، نرجو رحمتك ونخشى عذابك، إن عذابك بالكفار مُلْحَق (واقع بهم).
+            </p>
           </div>
         </div>
       </div>
@@ -1602,18 +1790,18 @@
 <!-- ════════════════ FOOTER ════════════════ -->
 <footer class="footer">
   <p><strong>السلوكيات الأخلاقية | Ahlaki Davranışlar</strong></p>
-  <p style="margin-top:6px;">٢٩ سؤالاً وجواباً &nbsp;|&nbsp; 29 Soru ve Cevap &nbsp;|&nbsp; ٥ مواضيع / 5 Konu</p>
+  <p style="margin-top:6px;">٢٨ سؤالاً وجواباً &nbsp;|&nbsp; 28 Soru ve Cevap &nbsp;|&nbsp; ٥ مواضيع + نصوص الأدعية</p>
   <p style="margin-top:6px; font-size:0.78rem; opacity:0.55;">بالتوفيق في الامتحان 🌿 Sınavında başarılar 🌿</p>
 </footer>
 
 <!-- ════════════════ FLOATING SCORE ════════════════ -->
 <div class="score-float" id="scoreFloat">
-  ✅ <span class="score-num" id="scoreNum">0</span> / 29
+  ✅ <span class="score-num" id="scoreNum">0</span> / 28
 </div>
 
 <!-- ════════════════ SCRIPT ════════════════ -->
 <script>
-  const TOTAL = 29;
+  const TOTAL = 28;
   let openCount = 0;
 
   function toggleAnswer(btn) {
@@ -1637,7 +1825,7 @@
   }
 
   function updateProgress() {
-    const pct = Math.round((openCount / TOTAL) * 100);
+    const pct = Math.min(Math.round((openCount / TOTAL) * 100), 100);
     document.getElementById('progressFill').style.width = pct + '%';
     document.getElementById('progressCount').textContent = openCount + ' / ' + TOTAL;
     document.getElementById('scoreNum').textContent = openCount;
